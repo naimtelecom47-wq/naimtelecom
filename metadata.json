@@ -1,0 +1,6 @@
+{
+  "name": "NAIM TELECOM",
+  "description": "Trusted electronics, smartphones, mobile accessories, and mobile servicing store in Bangladesh. Shop chargers, earbuds, smartwatches, power banks, and more with Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

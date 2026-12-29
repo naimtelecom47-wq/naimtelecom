@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Electronics and mobile accessory product category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 150000 },
+        "sortOrder": { "type": "number" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["id", "slug", "name", "description", "iconKey", "sortOrder", "featured"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Electronics product listing sold in BDT.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "brand": { "type": "string", "maxLength": 60 },
+        "categorySlug": { "type": "string", "maxLength": 100 },
+        "shortDescription": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "regularPrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "isPlaceholderPrice": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "specialDeal": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 150000 },
+        "illustrationKey": { "type": "string", "maxLength": 40 },
+        "colors": { "type": "string", "maxLength": 300 },
+        "models": { "type": "string", "maxLength": 300 },
+        "specs": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "brand", "categorySlug", "shortDescription", "regularPrice", "stock", "featured"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional storefront banner configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "placement": { "type": "string", "enum": ["hero", "promo_primary", "promo_combo"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 260 },
+        "ctaLabel": { "type": "string", "maxLength": 50 },
+        "ctaLink": { "type": "string", "maxLength": 160 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "placement", "title", "subtitle", "ctaLabel", "ctaLink", "active"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storewide delivery charges and contact information placeholders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 40 },
+        "insideDhakaCharge": { "type": "number" },
+        "outsideDhakaCharge": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "supportPhone": { "type": "string", "maxLength": 40 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "facebookUrl": { "type": "string", "maxLength": 200 },
+        "storeAddress": { "type": "string", "maxLength": 240 },
+        "onlinePaymentsEnabled": { "type": "boolean" },
+        "bkashEnabled": { "type": "boolean" },
+        "nagadEnabled": { "type": "boolean" },
+        "rocketEnabled": { "type": "boolean" },
+        "bkashNumber": { "type": "string", "maxLength": 30 },
+        "nagadNumber": { "type": "string", "maxLength": 30 },
+        "rocketNumber": { "type": "string", "maxLength": 30 }
+      },
+      "required": ["id", "insideDhakaCharge", "outsideDhakaCharge", "freeDeliveryThreshold", "supportPhone", "whatsappNumber", "supportEmail"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile information isolated by user ID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "upazila": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist product reference for a signed-in customer.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 100 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed in Bangladesh with BDT totals.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20, "pattern": "^01[3-9][0-9]{8}$" },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "upazila": { "type": "string", "maxLength": 60 },
+        "fullAddress": { "type": "string", "maxLength": 350 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad", "rocket", "online"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed"] },
+        "paymentSenderPhone": { "type": "string", "maxLength": 20 },
+        "paymentTrxId": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "phone", "division", "district", "upazila", "fullAddress", "paymentMethod", "paymentStatus", "status", "items", "subtotal", "deliveryCharge", "total"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Privacy-safe public tracking projection keyed by ORDERNUMBER_PHONE without street address or email.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "division": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 60 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad", "rocket", "online"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "itemCount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "division", "district", "paymentMethod", "paymentStatus", "status", "itemCount", "subtotal", "deliveryCharge", "total"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer contact or support inquiry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["New", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "subject", "message", "status"]
+    },
+    "ServiceInquiry": {
+      "title": "ServiceInquiry",
+      "description": "Mobile servicing repair request.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "deviceModel": { "type": "string", "maxLength": 120 },
+        "serviceType": { "type": "string", "maxLength": 100 },
+        "issueDetails": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["New", "Reviewed", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "deviceModel", "serviceType", "issueDetails", "status"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized store administrator document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Storefront electronics categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Electronics and mobile accessory catalog."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "Banner" },
+      "description": "Promotional hero and deal banners."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "StoreSettings" },
+      "description": "Delivery charges, support contacts, and payment toggles."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private customer profiles (PII isolated)."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "WishlistItem" },
+      "description": "Saved wishlist items for each customer."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Placed customer orders in Bangladesh."
+    },
+    "/orderTracking/{trackingKey}": {
+      "schema": { "$ref": "OrderTracking" },
+      "description": "Privacy-safe public order status lookup keyed by ORDERNUMBER_PHONE."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "ContactMessage" },
+      "description": "Customer contact inquiries."
+    },
+    "/serviceInquiries/{inquiryId}": {
+      "schema": { "$ref": "ServiceInquiry" },
+      "description": "Mobile servicing repair inquiries."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Trusted administrator UIDs."
+    }
+  }
+}
